@@ -1,0 +1,19 @@
+# Domanda 13 — che cosa escludere prima di diagnosticare
+# "Quali condizioni possono falsare l'esame di una funzione o essere scambiate per afasia,
+#  e come si distinguono?"
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?condition
+       (GROUP_CONCAT(DISTINCT ?function; separator=", ") AS ?confounded_functions)
+       (GROUP_CONCAT(DISTINCT ?syndrome; separator=", ") AS ?confused_with)
+       (SAMPLE(?feature) AS ?how_to_tell) WHERE {
+  ?c a aiaph:DifferentialCondition ; rdfs:label ?condition . FILTER(lang(?condition) = "en")
+  OPTIONAL { ?c aiaph:confoundsFunction ?f . ?f rdfs:label ?f0 . FILTER(lang(?f0) = "en") }
+  OPTIONAL { ?s aiaph:mayBeConfusedWith ?c ; rdfs:label ?s0 . FILTER(lang(?s0) = "en") }
+  OPTIONAL { ?c aiaph:distinguishingFeature ?d0 . FILTER(lang(?d0) = "en") }
+  BIND(COALESCE(?f0, "") AS ?function) BIND(COALESCE(?s0, "") AS ?syndrome) BIND(COALESCE(?d0, "") AS ?feature)
+}
+GROUP BY ?condition
+ORDER BY ?condition

@@ -1,0 +1,17 @@
+# Domanda 7 — la migliore evidenza per aspetto e scopo
+# "Per ogni aspetto e scopo clinico (valutare, trattare, prevedere, assistere), quante applicazioni
+#  esistono e qual è il livello di evidenza più alto raggiunto?"
+#
+# Punteggio di evidenza 5 = più alto (livello 1 della scala), 1 = più basso.
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?aspect ?purpose (COUNT(DISTINCT ?ca) AS ?n) (MAX(?score) AS ?max_evidence) WHERE {
+  VALUES ?cls { aiaph:DiagnosticApplication aiaph:TherapeuticApplication aiaph:PrognosticApplication aiaph:AssistiveApplication }
+  ?ca (aiaph:addressesAspect|aiaph:addressesFunction|aiaph:addressesConstruct|aiaph:addressesModality|aiaph:addressesLinguisticDomain) ?asp ; a ?cls ; aiaph:hasEvidenceLevel ?lv .
+  ?lv aiaph:evidenceScore ?score . ?asp rdfs:label ?aspect . ?cls rdfs:label ?purpose .
+  FILTER(lang(?aspect) = "en" && lang(?purpose) = "en")
+}
+GROUP BY ?aspect ?purpose
+ORDER BY ?aspect DESC(?max_evidence)

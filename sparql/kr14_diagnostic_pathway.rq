@@ -1,0 +1,20 @@
+# Domanda 14 — il percorso diagnostico
+# "In che ordine il clinico procede, che cosa sonda a ogni passo, quali test formali valutano
+#  quella funzione e quanti strumenti di IA la affrontano?"
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?order ?step_name ?function
+       (GROUP_CONCAT(DISTINCT ?test; separator=", ") AS ?formal_tests)
+       (COUNT(DISTINCT ?ca) AS ?ai_applications) WHERE {
+  ?st a aiaph:DiagnosticStep ; aiaph:stepOrder ?order ; rdfs:label ?step_name . FILTER(lang(?step_name) = "en")
+  OPTIONAL {
+    ?st aiaph:probesAspect ?asp . ?asp rdfs:label ?function . FILTER(lang(?function) = "en")
+    OPTIONAL { ?t aiaph:assessesFunction ?asp ; rdfs:label ?t0 . FILTER(lang(?t0) = "en") }
+    OPTIONAL { ?ca (aiaph:addressesAspect|aiaph:addressesFunction|aiaph:addressesConstruct|aiaph:addressesModality|aiaph:addressesLinguisticDomain) ?asp . }
+  }
+  BIND(COALESCE(?t0, "") AS ?test)
+}
+GROUP BY ?order ?step_name ?function
+ORDER BY ?order ?function

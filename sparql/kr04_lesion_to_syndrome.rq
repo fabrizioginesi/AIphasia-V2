@@ -1,0 +1,15 @@
+# Domanda 4 — dalla sede lesionale alle sindromi
+# "Se l'imaging mostra una lesione o atrofia in questa regione, quali sindromi sono compatibili
+#  e quali funzioni mi aspetto compromesse?"
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?region ?syndrome (GROUP_CONCAT(DISTINCT ?imp; separator=", ") AS ?expected_impaired_functions) WHERE {
+  ?syn aiaph:typicalLesionSite ?r . ?r rdfs:label ?region . ?syn rdfs:label ?syndrome .
+  FILTER(lang(?region) = "en" && lang(?syndrome) = "en")
+  OPTIONAL { ?syn aiaph:impairsAspect ?a . ?a rdfs:label ?i0 . FILTER(lang(?i0) = "en") }
+  BIND(COALESCE(?i0, "") AS ?imp)
+}
+GROUP BY ?region ?syndrome
+ORDER BY ?region ?syndrome

@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "Se usi questa ontologia, il dataset o la meta-analisi, citali come segue."
+type: dataset
+title: "AIAphasia: un'ontologia OWL e un knowledge graph per l'intelligenza artificiale applicata alla diagnosi, al trattamento e alla prognosi dell'afasia"
+abstract: >-
+  AIAphasia è un'ontologia OWL formale e un knowledge graph popolato che mappa 40 strumenti e studi
+  di intelligenza artificiale (2007-2026) applicati alla diagnosi, prognosi, trattamento e comunicazione
+  assistita dell'afasia, organizzati per gli aspetti dell'afasia che affrontano. L'ontologia formalizza
+  la conoscenza diagnostica del clinico: le funzioni valutate al letto del paziente (fluenza,
+  denominazione, ripetizione, comprensione, lettura, scrittura), il profilo di aspetti compromessi e
+  preservati di ciascuna sindrome, la sede lesionale tipica, il passaggio dal segno alla funzione, il percorso diagnostico e le condizioni da escludere, interrogabili con quattordici domande di competenza cliniche. Sei classi
+  definite sui profili sono classificate dal reasoner, e property chain derivano la rilevanza di uno
+  strumento per una sindrome dagli aspetti che affronta. La tassonomia clinica ha due rami eziologici,
+  afasia post-ictus (modello neoclassico di Boston) e afasia progressiva primaria (criteri di Gorno-Tempini
+  et al., 2011); l'ontologia è allineata a DOLCE-Ultralite (pattern Descriptions & Situations) e, dominio per
+  dominio, alla classificazione ICF dell'OMS, ed è validata con il reasoner HermiT senza alcuna
+  inconsistenza logica. Due classi definite sul catalogo, UndifferentiatedByAphasiaSubtype
+  (operazionalizzata come query SPARQL a mondo chiuso) e HighEvidenceApplication (inferita da HermiT),
+  fanno emergere quanta letteratura tratti l'afasia come categoria indifferenziata e quante applicazioni
+  poggino su evidenza robusta; vincoli di cardinalità qualificata rendono ogni applicazione clinica ben
+  formata per costruzione. L'ontologia documenta inoltre domande di competenza negative derivanti da
+  limiti strutturali di OWL DL. Il knowledge graph formalizza infine una meta-analisi statistica che
+  confronta gli strumenti IA che operano sul comportamento linguistico osservabile con quelli che
+  decodificano dal segnale neurale durante il linguaggio interiore/immaginato, rappresentando effect size,
+  stime aggregate a effetti casuali e un test di significatività come individui reificati nel grafo.
+authors:
+  - name: "(aggiungi qui il tuo nome)"
+    # family-names: " "
+    # given-names: " "
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+license: CC-BY-4.0
+repository-code: "https://github.com/YOUR-GH-USERNAME/aiaphasia"
+keywords:
+  - ontology
+  - owl
+  - knowledge-graph
+  - aphasia
+  - artificial-intelligence
+  - meta-analysis
+  - digital-humanities
+  - semantic-web
+  - clinical-informatics
+  - protege
+  - sparql
+version: "1.0.0"
+date-released: "2026-09-22"

@@ -1,0 +1,28 @@
+# Domanda 2 — che cosa esaminare per distinguere due sindromi
+# "Quale funzione devo sondare per distinguere l'afasia A dall'afasia B?"
+#
+# Funzioni compromesse in una sindrome e preservate nell'altra, per ogni coppia di
+# sindromi post-ictus. Una coppia senza funzioni discriminanti non è separabile sui
+# soli tratti asseriti.
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?syndrome_A ?syndrome_B (GROUP_CONCAT(DISTINCT ?function; separator=", ") AS ?discriminating_functions) WHERE {
+  VALUES ?a { aiaph:BrocaAphasia aiaph:TranscorticalMotorAphasia aiaph:GlobalAphasia aiaph:MixedTranscorticalAphasia
+              aiaph:WernickeAphasia aiaph:ConductionAphasia aiaph:TranscorticalSensoryAphasia aiaph:AnomicAphasia }
+  VALUES ?b { aiaph:BrocaAphasia aiaph:TranscorticalMotorAphasia aiaph:GlobalAphasia aiaph:MixedTranscorticalAphasia
+              aiaph:WernickeAphasia aiaph:ConductionAphasia aiaph:TranscorticalSensoryAphasia aiaph:AnomicAphasia }
+  FILTER(STR(?a) < STR(?b))
+  ?a rdfs:label ?syndrome_A . ?b rdfs:label ?syndrome_B .
+  FILTER(lang(?syndrome_A) = "en" && lang(?syndrome_B) = "en")
+  OPTIONAL {
+    { ?a aiaph:impairsAspect ?x . ?b aiaph:preservesAspect ?x }
+    UNION
+    { ?a aiaph:preservesAspect ?x . ?b aiaph:impairsAspect ?x }
+    ?x rdfs:label ?f0 . FILTER(lang(?f0) = "en")
+  }
+  BIND(COALESCE(?f0, "") AS ?function)
+}
+GROUP BY ?syndrome_A ?syndrome_B
+ORDER BY ?syndrome_A ?syndrome_B

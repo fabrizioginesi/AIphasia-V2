@@ -1,0 +1,25 @@
+# Domanda 1 — diagnosi differenziale dai reperti
+# "Con questi reperti al letto del paziente, quali sindromi restano compatibili?"
+#
+# Per ogni vignetta clinica e per ogni sindrome con profilo: reperti concordi (matches)
+# e reperti in contraddizione con il profilo (conflicts). Restano compatibili le sindromi
+# senza contraddizioni; un reperto non asserito nel profilo non conta né a favore né contro
+# (assunzione di mondo aperto).
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?vignette ?syndrome (SUM(?match) AS ?matches) WHERE {
+  { ?v aiaph:observedImpairment ?a . ?syn aiaph:impairsAspect ?a . BIND(1 AS ?match) BIND(0 AS ?conflict) }
+  UNION
+  { ?v aiaph:observedPreservation ?a . ?syn aiaph:preservesAspect ?a . BIND(1 AS ?match) BIND(0 AS ?conflict) }
+  UNION
+  { ?v aiaph:observedImpairment ?a . ?syn aiaph:preservesAspect ?a . BIND(0 AS ?match) BIND(1 AS ?conflict) }
+  UNION
+  { ?v aiaph:observedPreservation ?a . ?syn aiaph:impairsAspect ?a . BIND(0 AS ?match) BIND(1 AS ?conflict) }
+  ?v rdfs:label ?vignette . FILTER(lang(?vignette) = "en")
+  ?syn rdfs:label ?syndrome . FILTER(lang(?syndrome) = "en")
+}
+GROUP BY ?vignette ?syndrome
+HAVING (SUM(?conflict) = 0)
+ORDER BY ?vignette DESC(?matches) ?syndrome

@@ -1,0 +1,17 @@
+# Domanda 10 — strumenti utilizzabili senza conoscere la sindrome
+# "Per questo aspetto, quali strumenti non dichiarano un sottotipo di afasia target, cioè si
+#  applicano a prescindere dalla sindrome?"
+#
+# Chiusura del mondo sul catalogo: assenza di targetsAphasiaType = strumento indifferenziato
+# (aiaph:UndifferentiatedByAphasiaSubtype).
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?aspect (GROUP_CONCAT(DISTINCT ?tool_name; separator=", ") AS ?syndrome_agnostic_tools) WHERE {
+  ?ca (aiaph:addressesAspect|aiaph:addressesFunction|aiaph:addressesConstruct|aiaph:addressesModality|aiaph:addressesLinguisticDomain) ?asp ; aiaph:isApplicationOf ?tool .
+  FILTER NOT EXISTS { ?ca aiaph:targetsAphasiaType ?t }
+  ?asp rdfs:label ?aspect . ?tool aiaph:toolName ?tool_name . FILTER(lang(?aspect) = "en")
+}
+GROUP BY ?aspect
+ORDER BY ?aspect

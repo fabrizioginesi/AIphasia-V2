@@ -1,0 +1,16 @@
+# Domanda 12 — rilevanza per profilo contro target dichiarato
+# "Per ogni sindrome, quanti strumenti affrontano un aspetto che essa compromette e quanti
+#  la dichiarano effettivamente come target?"
+#
+# La differenza è un'indicazione per il clinico di dove cercare, non una prova di efficacia.
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?syndrome (COUNT(DISTINCT ?relevant_tool) AS ?relevant_by_profile) (COUNT(DISTINCT ?target_tool) AS ?declare_target) WHERE {
+  ?syn aiaph:impairsAspect ?asp ; rdfs:label ?syndrome . FILTER(lang(?syndrome) = "en")
+  OPTIONAL { ?ca1 (aiaph:addressesAspect|aiaph:addressesFunction|aiaph:addressesConstruct|aiaph:addressesModality|aiaph:addressesLinguisticDomain) ?asp ; aiaph:isApplicationOf ?relevant_tool . }
+  OPTIONAL { ?ca2 aiaph:targetsAphasiaType ?syn ; aiaph:isApplicationOf ?target_tool . }
+}
+GROUP BY ?syndrome
+ORDER BY DESC(?relevant_by_profile)

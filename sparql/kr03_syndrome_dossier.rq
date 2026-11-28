@@ -1,0 +1,25 @@
+# Domanda 3 — il fascicolo di una sindrome
+# "Che cosa so di questa sindrome: cosa compromette, cosa preserva, dove è la lesione tipica,
+#  quali segni mostra e con che cosa va scambiata?"
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?syndrome
+       (GROUP_CONCAT(DISTINCT ?imp; separator=", ") AS ?impaired)
+       (GROUP_CONCAT(DISTINCT ?pre; separator=", ") AS ?preserved)
+       (GROUP_CONCAT(DISTINCT ?site; separator=", ") AS ?lesion_site)
+       (GROUP_CONCAT(DISTINCT ?sign; separator=", ") AS ?signs)
+       (GROUP_CONCAT(DISTINCT ?mimic; separator=", ") AS ?to_rule_out) WHERE {
+  ?syn rdfs:label ?syndrome . FILTER(lang(?syndrome) = "en")
+  FILTER EXISTS { ?syn aiaph:impairsAspect|aiaph:preservesAspect|aiaph:typicalLesionSite ?x }
+  OPTIONAL { ?syn aiaph:impairsAspect ?a1 . ?a1 rdfs:label ?i0 . FILTER(lang(?i0) = "en") }
+  OPTIONAL { ?syn aiaph:preservesAspect ?a2 . ?a2 rdfs:label ?p0 . FILTER(lang(?p0) = "en") }
+  OPTIONAL { ?syn aiaph:typicalLesionSite ?r . ?r rdfs:label ?s0 . FILTER(lang(?s0) = "en") }
+  OPTIONAL { ?syn aiaph:manifestsSymptom ?sy . ?sy rdfs:label ?g0 . FILTER(lang(?g0) = "en") }
+  OPTIONAL { ?syn aiaph:mayBeConfusedWith ?m . ?m rdfs:label ?m0 . FILTER(lang(?m0) = "en") }
+  BIND(COALESCE(?i0, "") AS ?imp) BIND(COALESCE(?p0, "") AS ?pre) BIND(COALESCE(?s0, "") AS ?site)
+  BIND(COALESCE(?g0, "") AS ?sign) BIND(COALESCE(?m0, "") AS ?mimic)
+}
+GROUP BY ?syndrome
+ORDER BY ?syndrome

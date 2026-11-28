@@ -1,0 +1,16 @@
+# Domanda 8 — funzioni senza test standard ma con IA, e viceversa
+# "Quali funzioni cliniche sono valutate da un test formale e quali da applicazioni di IA?"
+#
+# Una funzione con zero test formali e applicazioni di IA è valutata solo da strumenti nuovi,
+# privi di una misura di riferimento consolidata nell'esame standard.
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?function (COUNT(DISTINCT ?t) AS ?formal_tests) (COUNT(DISTINCT ?ca) AS ?ai_applications) WHERE {
+  ?f a aiaph:ClinicalFunction ; rdfs:label ?function . FILTER(lang(?function) = "en")
+  OPTIONAL { ?t aiaph:assessesFunction ?f . }
+  OPTIONAL { ?ca (aiaph:addressesAspect|aiaph:addressesFunction|aiaph:addressesConstruct|aiaph:addressesModality|aiaph:addressesLinguisticDomain) ?f . }
+}
+GROUP BY ?function
+ORDER BY ?formal_tests ?ai_applications ?function

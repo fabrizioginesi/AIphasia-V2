@@ -1,0 +1,12 @@
+# Domanda 9 — aspetti esaminati al letto del paziente senza supporto di IA
+# "Quali aspetti il clinico sonda di routine e nessuno strumento di IA affronta?"
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?step ?aspect WHERE {
+  ?st aiaph:probesAspect ?asp ; rdfs:label ?step . ?asp rdfs:label ?aspect .
+  FILTER(lang(?step) = "en" && lang(?aspect) = "en")
+  FILTER NOT EXISTS { ?ca (aiaph:addressesAspect|aiaph:addressesFunction|aiaph:addressesConstruct|aiaph:addressesModality|aiaph:addressesLinguisticDomain) ?asp . }
+}
+ORDER BY ?step

@@ -1,0 +1,20 @@
+# Domanda 6 — supporto decisionale per una sindrome
+# "Per una persona con afasia di Broca, per ciascun aspetto compromesso quali strumenti di IA
+#  esistono, con quale scopo clinico, quale livello di evidenza e quali limiti dichiarati?"
+#
+# Per un'altra sindrome sostituire aiaph:BrocaAphasia. Evidenza: livello 1 = più forte.
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?aspect ?tool_name ?purpose ?evidence (GROUP_CONCAT(DISTINCT ?limitation; separator=" · ") AS ?limitations) WHERE {
+  VALUES ?cls { aiaph:DiagnosticApplication aiaph:TherapeuticApplication aiaph:PrognosticApplication aiaph:AssistiveApplication }
+  aiaph:BrocaAphasia aiaph:impairsAspect ?asp .
+  ?asp rdfs:label ?aspect . FILTER(lang(?aspect) = "en")
+  ?ca (aiaph:addressesAspect|aiaph:addressesFunction|aiaph:addressesConstruct|aiaph:addressesModality|aiaph:addressesLinguisticDomain) ?asp ; aiaph:isApplicationOf ?tool ; a ?cls ; aiaph:hasEvidenceLevel ?lv ; aiaph:hasLimitation ?lim .
+  ?tool aiaph:toolName ?tool_name . ?cls rdfs:label ?purpose . ?lv rdfs:label ?evidence .
+  ?lim a ?lt . ?lt rdfs:subClassOf aiaph:Limitation ; rdfs:label ?limitation .
+  FILTER(lang(?purpose) = "en" && lang(?evidence) = "en" && lang(?limitation) = "en")
+}
+GROUP BY ?aspect ?tool_name ?purpose ?evidence
+ORDER BY ?aspect ?evidence ?tool_name

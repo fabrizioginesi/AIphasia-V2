@@ -1,0 +1,22 @@
+# Domanda 11 — il fascicolo di uno strumento
+# "Che aspetto dell'afasia affronta questo strumento, con quale scopo, per quale sindrome,
+#  con quale evidenza e quali limiti?"
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?tool_name ?purpose ?evidence
+       (GROUP_CONCAT(DISTINCT ?aspect; separator=" · ") AS ?aspects)
+       (GROUP_CONCAT(DISTINCT ?syndrome; separator=", ") AS ?target_syndromes)
+       (GROUP_CONCAT(DISTINCT ?limitation; separator=" · ") AS ?limitations) WHERE {
+  VALUES ?cls { aiaph:DiagnosticApplication aiaph:TherapeuticApplication aiaph:PrognosticApplication aiaph:AssistiveApplication }
+  ?ca a ?cls ; aiaph:isApplicationOf ?tool ; aiaph:hasEvidenceLevel ?lv ; aiaph:hasLimitation ?lim .
+  ?tool aiaph:toolName ?tool_name . ?cls rdfs:label ?purpose . ?lv rdfs:label ?evidence .
+  ?lim a ?lt . ?lt rdfs:subClassOf aiaph:Limitation ; rdfs:label ?limitation .
+  OPTIONAL { ?ca (aiaph:addressesAspect|aiaph:addressesFunction|aiaph:addressesConstruct|aiaph:addressesModality|aiaph:addressesLinguisticDomain) ?asp . ?asp rdfs:label ?a0 . FILTER(lang(?a0) = "en") }
+  OPTIONAL { ?ca aiaph:targetsAphasiaType ?t . ?t rdfs:label ?s0 . FILTER(lang(?s0) = "en") }
+  BIND(COALESCE(?a0, "") AS ?aspect) BIND(COALESCE(?s0, "") AS ?syndrome)
+  FILTER(lang(?purpose) = "en" && lang(?evidence) = "en" && lang(?limitation) = "en")
+}
+GROUP BY ?tool_name ?purpose ?evidence
+ORDER BY ?tool_name

@@ -1,0 +1,19 @@
+# Domanda 5 — dal segno clinico alla funzione da sondare
+# "Ho osservato questo segno: quale funzione è in causa, quale passo dell'esame la sonda,
+#  quali test formali lo rilevano e in quali sindromi compare?"
+
+PREFIX aiaph: <https://w3id.org/aiaphasia#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?sign ?function ?exam_step
+       (GROUP_CONCAT(DISTINCT ?test; separator=", ") AS ?detecting_tests)
+       (GROUP_CONCAT(DISTINCT ?sind; separator=", ") AS ?syndromes_showing_it) WHERE {
+  ?sy aiaph:indicatesImpairmentOf ?a . ?sy rdfs:label ?sign . ?a rdfs:label ?function .
+  FILTER(lang(?sign) = "en" && lang(?function) = "en")
+  OPTIONAL { ?st aiaph:probesAspect ?a ; rdfs:label ?exam_step . FILTER(lang(?exam_step) = "en") }
+  OPTIONAL { ?t aiaph:detectsSymptom ?sy ; rdfs:label ?t0 . FILTER(lang(?t0) = "en") }
+  OPTIONAL { ?s aiaph:manifestsSymptom ?sy ; rdfs:label ?s0 . FILTER(lang(?s0) = "en") }
+  BIND(COALESCE(?t0, "") AS ?test) BIND(COALESCE(?s0, "") AS ?sind)
+}
+GROUP BY ?sign ?function ?exam_step
+ORDER BY ?sign ?function
