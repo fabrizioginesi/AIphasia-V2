@@ -1,2 +1,9 @@
 # AIphasia-V2
-OWL ontology and site adjurned with better rappresenting SPARQL questions 
+
+AIphasia is a knowledge representation of how artificial intelligence is applied to aphasia. It catalogues 40 AI tools published between 2007 and 2026 and models them the way a clinician or neuroscientist reasons about the disorder: not by publication metadata, but by which aspect of aphasia a tool addresses.
+
+Ontology. An OWL 2 DL ontology (76 classes, 71 object properties, 19 data properties) built around 24 aspects of aphasia (clinical functions, linguistic domains, communication modalities, extra-linguistic domains and clinical constructs). Twelve aphasia syndromes, from Broca's and Wernicke's to the three primary progressive variants, carry diagnostic profiles: the aspects each one impairs and preserves. They also carry a typical lesion site, the signs that indicate them and the conditions that must be ruled out. A diagnostic pathway links each bedside step to the aspect it probes, the formal tests that assess it and the AI applications that reach it. Each tool application is reified with its purpose, evidence level, effect size and declared limitations. Every non-symmetric relation has a declared inverse, so all cross-references can be followed in both directions. Defined classes and property chains are validated with the HermiT reasoner, with zero inconsistencies.
+
+Competency questions. Fourteen SPARQL queries in sparql/ mirror clinical reasoning: from findings to compatible syndromes, from a syndrome to what to examine and what to rule out, from an impaired aspect to the tools that address it with their purpose, evidence and limits, and where AI tools are missing relative to routine assessment. Three appendix queries cover the statistical synthesis, high-evidence applications and undifferentiated applications. The queries run without a reasoner, using property paths over sub-properties.
+
+Meta-analysis. A random-effects synthesis of 9 studies compares behavioural and covert-speech approaches (pooled effect size and heterogeneity reported in the site and README).
